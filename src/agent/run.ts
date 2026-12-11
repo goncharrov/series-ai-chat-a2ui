@@ -1,5 +1,6 @@
 import { AIMessage, AIMessageChunk, HumanMessage, ToolMessage, type BaseMessage } from '@langchain/core/messages';
 import type { A2uiMessage, ChatEvent, ChatTurn } from '@shared/contract';
+import type { ModelId } from '@shared/models';
 import { getGraph } from './graph';
 import { isUiShown, RENDER_UI } from './renderUi';
 import { TOOL_STATUS } from './tools';
@@ -23,10 +24,10 @@ function toMessages(turn: ChatTurn, index: number): BaseMessage[] {
   ];
 }
 
-export async function* runAgent(turns: ChatTurn[], signal: AbortSignal): AsyncGenerator<ChatEvent> {
+export async function* runAgent(turns: ChatTurn[], model: ModelId, signal: AbortSignal): AsyncGenerator<ChatEvent> {
   yield { type: 'status', text: 'Думаю…' };
 
-  const stream = await getGraph().stream(
+  const stream = await getGraph(model).stream(
     { messages: turns.flatMap(toMessages) },
     { streamMode: ['messages', 'updates'], recursionLimit: 20, signal }
   );

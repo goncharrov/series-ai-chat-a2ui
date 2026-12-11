@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        for await (const event of runAgent(parsed.data.messages, abort.signal)) {
+        for await (const event of runAgent(parsed.data.messages, parsed.data.model, abort.signal)) {
           controller.enqueue(encode(event));
         }
         controller.enqueue(encode({ type: 'done' }));

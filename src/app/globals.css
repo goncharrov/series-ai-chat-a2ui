@@ -76,12 +76,46 @@ body {
   padding-top: 16px;
 }
 
-.composer input {
+.composer .field {
   flex: 1;
-  padding: 10px 14px;
+  display: flex;
+  min-width: 0;
   border: 1px solid #d1d5db;
   border-radius: 12px;
+  background: #fff;
+}
+
+.composer .field:focus-within {
+  border-color: #4f46e5;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  outline: none;
   font: inherit;
+  background: none;
+}
+
+.composer select {
+  max-width: 45%;
+  margin: 4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #6b7280;
+  background: none;
+  cursor: pointer;
+}
+
+.composer select:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .composer button {
@@ -97,6 +131,21 @@ body {
 .composer button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* На телефоне кнопка переходит под поле, иначе не хватает места для текста. */
+@media (max-width: 480px) {
+  .composer {
+    flex-wrap: wrap;
+  }
+
+  .composer .field {
+    flex-basis: 100%;
+  }
+
+  .composer button {
+    flex: 1;
+  }
 }
 
 .attribution {

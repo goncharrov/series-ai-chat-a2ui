@@ -2,6 +2,7 @@ import { AIMessage, SystemMessage, type BaseMessage } from '@langchain/core/mess
 import { END, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph';
 import { ToolNode, toolsCondition } from '@langchain/langgraph/prebuilt';
 import { ChatOpenAI } from '@langchain/openai';
+import type { ModelId } from '@shared/models';
 import { buildSystemPrompt } from './prompt';
 import { canRenderUi, isUiShown, renderUi } from './renderUi';
 import { dataTools } from './tools';
@@ -18,9 +19,9 @@ function afterTools({ messages }: { messages: BaseMessage[] }) {
   return messages.slice(lastCall + 1).some(isUiShown) ? END : 'agent';
 }
 
-function createGraph() {
+function createGraph(modelId: ModelId) {
   const llm = new ChatOpenAI({
-    model: process.env.MODEL || 'qwen/qwen3.8-flash',
+    model: modelId,
     apiKey: requireEnv('ROUTERAI_KEY'),
     configuration: { baseURL: requireEnv('BASE_URL') },
     temperature: 0,
@@ -45,10 +46,14 @@ function createGraph() {
     .compile();
 }
 
-let graph: ReturnType<typeof createGraph> | undefined;
+const graphs = new Map<ModelId, ReturnType<typeof createGraph>>();
 
-// Граф создаётся при первом запросе: во время сборки ключа может не быть.
-export function getGraph() {
-  graph ??= createGraph();
+// Граф для каждой модели создаётся при первом запросе: во время сборки ключа может не быть.
+export function getGraph(modelId: ModelId) {
+  let graph = graphs.get(modelId);
+  if (!graph) {
+    graph = createGraph(modelId);
+    graphs.set(modelId, graph);
+  }
   return graph;
 }

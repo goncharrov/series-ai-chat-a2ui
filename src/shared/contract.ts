@@ -1,5 +1,6 @@
 import type { AgentToRendererMessage } from '@a2ui/web_core/v1_0';
 import { z } from 'zod';
+import { isModelId } from './models';
 
 export const CATALOG_ID = 'urn:series-a2ui:catalog:v1';
 
@@ -20,6 +21,8 @@ export type A2uiComponent = z.infer<typeof A2uiComponentSchema>;
 // Запрос клиента: история диалога, последняя реплика — вопрос.
 // components — интерфейс, который ассистент показал в этой реплике.
 export const ChatRequestSchema = z.object({
+  // Только модели из списка: другую сервер не вызовет.
+  model: z.string().refine(isModelId),
   messages: z
     .array(
       z.object({

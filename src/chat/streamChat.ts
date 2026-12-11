@@ -1,10 +1,11 @@
 import type { ChatEvent, ChatTurn } from '@shared/contract';
+import type { ModelId } from '@shared/models';
 
-export async function* streamChat(messages: ChatTurn[]): AsyncGenerator<ChatEvent> {
+export async function* streamChat(messages: ChatTurn[], model: ModelId): AsyncGenerator<ChatEvent> {
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ messages, model }),
   });
 
   // Сессия закончилась или доступ отключён: страница сама перейдёт на вход.

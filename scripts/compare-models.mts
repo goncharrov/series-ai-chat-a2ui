@@ -1,11 +1,18 @@
 // Задаёт одинаковые вопросы запущенному приложению и сохраняет ответы.
-// Запуск: ACCESS_CODE=<личный код> node scripts/compare-models.mts <имя-прогона>
+// Запуск: ACCESS_CODE=<личный код> npm run compare -- <имя-прогона> [модель]
 import { mkdir, writeFile } from 'node:fs/promises';
+import { isModelId, MODELS } from '../src/shared/models.ts';
 
 const URL = process.env.CHAT_URL ?? 'http://localhost:3000/api/chat';
 const run = process.argv[2];
 if (!run || !/^[\w.-]+$/.test(run)) {
-  console.error('Укажите имя прогона: node scripts/compare-models.mts flash');
+  console.error('Укажите имя прогона: npm run compare -- flash');
+  process.exit(1);
+}
+
+const model = process.argv[3] ?? MODELS[0].id;
+if (!isModelId(model)) {
+  console.error(`Модели «${model}» нет в src/shared/models.ts. Доступны: ${MODELS.map(({ id }) => id).join(', ')}`);
   process.exit(1);
 }
 
@@ -66,7 +73,7 @@ type Turn = { role: 'user' | 'assistant'; content: string; components?: Componen
 
 async function ask(messages: Turn[]) {
   const started = Date.now();
-  const response = await fetch(URL, { method: 'POST', headers: { cookie }, body: JSON.stringify({ messages }) });
+  const response = await fetch(URL, { method: 'POST', headers: { cookie }, body: JSON.stringify({ messages, model }) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const answer: Turn = { role: 'assistant', content: '' };

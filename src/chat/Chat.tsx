@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { MODELS, type ModelId } from '@shared/models';
 import type { ChatMessage } from './Chat.types';
 import { applyToLast, toTurns } from './chatState';
 import { MarkdownMessage } from './MarkdownMessage';
@@ -16,6 +17,7 @@ export function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
+  const [model, setModel] = useState<ModelId>(MODELS[0].id);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function Chat() {
     setMessages([...history, { role: 'assistant', parts: [], status: null }]);
 
     try {
-      for await (const chatEvent of streamChat(toTurns(history))) {
+      for await (const chatEvent of streamChat(toTurns(history), model)) {
         setMessages((prev) => applyToLast(prev, chatEvent));
       }
     } catch {
@@ -88,13 +90,27 @@ export function Chat() {
       </div>
 
       <form className="composer" onSubmit={handleSubmit}>
-        <input
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder="Спросите о сериале"
-          maxLength={4000}
-          aria-label="Сообщение"
-        />
+        <div className="field">
+          <input
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder="Спросите о сериале"
+            maxLength={4000}
+            aria-label="Сообщение"
+          />
+          <select
+            value={model}
+            onChange={(event) => setModel(event.target.value as ModelId)}
+            disabled={busy}
+            aria-label="Модель"
+          >
+            {MODELS.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
         <button type="submit" disabled={busy || !input.trim()}>
           Отправить
         </button>
