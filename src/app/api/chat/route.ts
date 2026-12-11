@@ -1,7 +1,10 @@
+import { checkAccess } from '@access/checkAccess';
 import { runAgent } from '@agent/run';
 import { ChatRequestSchema, type ChatEvent } from '@shared/contract';
 
 export async function POST(request: Request) {
+  const denied = await checkAccess();
+  if (denied) return denied;
   const body = await request.json().catch(() => null);
   const parsed = ChatRequestSchema.safeParse(body);
 

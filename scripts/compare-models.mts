@@ -1,5 +1,5 @@
 // Задаёт одинаковые вопросы запущенному приложению и сохраняет ответы.
-// Запуск: node scripts/compare-models.mts <имя-прогона>
+// Запуск: ACCESS_CODE=<личный код> node scripts/compare-models.mts <имя-прогона>
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const URL = process.env.CHAT_URL ?? 'http://localhost:3000/api/chat';
@@ -8,6 +8,16 @@ if (!run || !/^[\w.-]+$/.test(run)) {
   console.error('Укажите имя прогона: node scripts/compare-models.mts flash');
   process.exit(1);
 }
+
+const login = await fetch(new globalThis.URL('/api/login', URL), {
+  method: 'POST',
+  body: JSON.stringify({ code: process.env.ACCESS_CODE ?? '' }),
+});
+if (!login.ok) {
+  console.error('Не удалось войти. Укажите личный код в переменной ACCESS_CODE.');
+  process.exit(1);
+}
+const cookie = login.headers.getSetCookie()[0].split(';')[0];
 
 type Case = {
   id: string;
@@ -56,7 +66,7 @@ type Turn = { role: 'user' | 'assistant'; content: string; components?: Componen
 
 async function ask(messages: Turn[]) {
   const started = Date.now();
-  const response = await fetch(URL, { method: 'POST', body: JSON.stringify({ messages }) });
+  const response = await fetch(URL, { method: 'POST', headers: { cookie }, body: JSON.stringify({ messages }) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const answer: Turn = { role: 'assistant', content: '' };

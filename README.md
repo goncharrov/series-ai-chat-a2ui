@@ -27,12 +27,24 @@ cp .env.example .env
 | `ROUTERAI_KEY` | ключ провайдера |
 | `BASE_URL` | адрес API провайдера |
 | `MODEL` | модель, по умолчанию `qwen/qwen3.8-flash` |
+| `DATABASE_PATH` | файл базы пользователей, например `data/app.db` |
 
 ```bash
 npm run dev
 ```
 
 Чат откроется на <http://localhost:3000>.
+
+## Доступ
+
+Чат открывается по личному коду. Код показывается один раз, в базе хранится только его хеш.
+
+```bash
+npm run users -- add "Анна" 50   # лимит запросов в день, по умолчанию 50
+npm run users -- list
+npm run users -- disable "Анна"
+npm run users -- enable "Анна"
+```
 
 ## Как это работает
 
@@ -83,6 +95,7 @@ npm run dev
 
 ```
 src/
+  access/      вход по личным кодам, сессии и лимиты
   agent/       граф, промпт, инструменты, клиент TVmaze
   a2ui/        компоненты со схемами и стилями, каталог и проверка интерфейса
   app/         страница и маршрут /api/chat
@@ -104,7 +117,7 @@ MODEL=qwen/qwen3.7-plus npm run dev
 Во втором терминале:
 
 ```bash
-node scripts/compare-models.mts plus
+ACCESS_CODE=<личный код> node scripts/compare-models.mts plus
 ```
 
 Результаты прогонов в одинаковых условиях:

@@ -7,6 +7,19 @@ export async function* streamChat(messages: ChatTurn[]): AsyncGenerator<ChatEven
     body: JSON.stringify({ messages }),
   });
 
+  // Сессия закончилась или доступ отключён: страница сама перейдёт на вход.
+  if (response.status === 401) {
+    window.location.reload();
+    return;
+  }
+
+  // Дневной лимит: текст для пользователя присылает сервер.
+  if (response.status === 429) {
+    const { error }: { error: string } = await response.json();
+    yield { type: 'error', message: error };
+    return;
+  }
+
   if (!response.ok || !response.body) {
     throw new Error(`Сервер ответил HTTP ${response.status}`);
   }
