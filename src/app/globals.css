@@ -118,6 +118,57 @@ body {
   cursor: default;
 }
 
+/* Оформление выпадающего списка. Браузеры без base-select покажут системный. */
+@supports (appearance: base-select) {
+  .composer select,
+  .composer select::picker(select) {
+    appearance: base-select;
+  }
+
+  .composer .field {
+    anchor-name: --field;
+  }
+
+  .composer select {
+    align-items: center;
+  }
+
+  .composer select::picker(select) {
+    /* Над полем, правый край вровень с правым краем поля. */
+    position-anchor: --field;
+    position-area: top span-left;
+    min-width: 0;
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(31 41 55 / 12%);
+  }
+
+  .composer option {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #1f2937;
+    cursor: pointer;
+  }
+
+  .composer option:hover,
+  .composer option:focus-visible {
+    outline: none;
+    background: #eef2ff;
+  }
+
+  .composer option:checked {
+    font-weight: 600;
+    color: #4f46e5;
+  }
+
+  .composer option::checkmark {
+    display: none;
+  }
+}
+
 .composer button {
   padding: 10px 18px;
   border: 0;
