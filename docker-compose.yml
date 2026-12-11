@@ -1,0 +1,22 @@
+# Демо-развёртывание чата: nginx с SSL — на хосте.
+# Контейнер слушает только 127.0.0.1, наружу его отдаёт хостовый nginx.
+name: series-tvmaze-ai-chat-a2ui
+
+services:
+  app:
+    build:
+      context: .
+      target: production
+    env_file:
+      - ./.env.production
+    environment:
+      DATABASE_PATH: /data/app.db
+    volumes:
+      - data:/data
+    ports:
+      - '127.0.0.1:3030:3000'
+    restart: unless-stopped
+
+# База пользователей хранится отдельно от кода и переживает пересборку
+volumes:
+  data:

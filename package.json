@@ -9,7 +9,7 @@
     "lint": "eslint",
     "format": "prettier . --write",
     "compare": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/compare-models.mts",
-    "users": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env scripts/users.mts"
+    "users": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env scripts/users.mts"
   },
   "dependencies": {
     "@a2ui/react": "^0.17.0",
