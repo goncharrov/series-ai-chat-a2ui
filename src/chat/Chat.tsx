@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import type { A2uiMessage, ChatEvent, ChatTurn } from '@/shared/contract';
+import type { ChatMessage } from './Chat.types';
+import { applyToLast, toTurns } from './chatState';
 import { MarkdownMessage } from './MarkdownMessage';
 import { streamChat } from './streamChat';
 
@@ -10,79 +11,6 @@ const A2uiMessageView = dynamic(() => import('./A2uiMessage'), {
   ssr: false,
   loading: () => <p className="status">Загружаю карточку…</p>,
 });
-
-type Part =
-  { type: 'markdown'; text: string } | { type: 'a2ui'; messages: A2uiMessage[] } | { type: 'error'; message: string };
-
-type ChatMessage = { role: 'user'; text: string } | { role: 'assistant'; parts: Part[]; status: string | null };
-
-type AssistantMessage = Extract<ChatMessage, { role: 'assistant' }>;
-
-function applyEvent(message: AssistantMessage, event: ChatEvent): AssistantMessage {
-  const { parts } = message;
-
-  switch (event.type) {
-    case 'status':
-      return { ...message, status: event.text };
-    case 'markdown': {
-      const last = parts.at(-1);
-      const nextParts: Part[] =
-        last?.type === 'markdown'
-          ? [...parts.slice(0, -1), { type: 'markdown', text: last.text + event.delta }]
-          : [...parts, { type: 'markdown', text: event.delta }];
-      return { ...message, status: null, parts: nextParts };
-    }
-    case 'a2ui':
-      return {
-        ...message,
-        status: null,
-        parts: [...parts, { type: 'a2ui', messages: event.messages }],
-      };
-    case 'error':
-      return {
-        ...message,
-        status: null,
-        parts: [...parts, { type: 'error', message: event.message }],
-      };
-    case 'done':
-      return { ...message, status: null };
-  }
-}
-
-function applyToLast(messages: ChatMessage[], event: ChatEvent): ChatMessage[] {
-  const last = messages.at(-1);
-  if (last?.role !== 'assistant') return messages;
-  return [...messages.slice(0, -1), applyEvent(last, event)];
-}
-
-function toTurns(messages: ChatMessage[]): ChatTurn[] {
-  return messages
-    .map((message): ChatTurn => {
-      if (message.role === 'user') {
-        return { role: 'user', content: message.text };
-      }
-
-      const texts: string[] = [];
-      let components: ChatTurn['components'];
-      for (const part of message.parts) {
-        if (part.type === 'markdown') texts.push(part.text);
-        if (part.type === 'a2ui') {
-          for (const item of part.messages) {
-            if ('createSurface' in item) {
-              components = item.createSurface.components;
-            }
-          }
-        }
-      }
-      return {
-        role: 'assistant',
-        content: texts.join('\n\n').trim(),
-        components,
-      };
-    })
-    .filter((turn) => turn.content !== '' || turn.components)
-    .slice(-20);
-}
 
 export function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);

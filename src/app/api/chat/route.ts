@@ -1,5 +1,5 @@
-import { runAgent } from '@/agent/run';
-import { ChatRequestSchema, type ChatEvent } from '@/shared/contract';
+import { runAgent } from '@agent/run';
+import { ChatRequestSchema, type ChatEvent } from '@shared/contract';
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

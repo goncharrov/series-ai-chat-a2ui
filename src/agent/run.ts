@@ -1,5 +1,5 @@
 import { AIMessage, AIMessageChunk, HumanMessage, ToolMessage, type BaseMessage } from '@langchain/core/messages';
-import type { A2uiMessage, ChatEvent, ChatTurn } from '@/shared/contract';
+import type { A2uiMessage, ChatEvent, ChatTurn } from '@shared/contract';
 import { getGraph } from './graph';
 import { isUiShown, RENDER_UI } from './renderUi';
 import { TOOL_STATUS } from './tools';

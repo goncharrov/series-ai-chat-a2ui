@@ -3,8 +3,8 @@
 import { useMemo } from 'react';
 import { A2uiSurface, MarkdownComponentContext } from '@a2ui/react';
 import { MessageProcessor, STRICT_VALIDATION } from '@a2ui/web_core';
-import { seriesCatalog } from '@/a2ui/catalog';
-import type { A2uiMessage } from '@/shared/contract';
+import { seriesCatalog } from '@ui/catalog';
+import type { A2uiMessage } from '@shared/contract';
 import { MarkdownMessage } from './MarkdownMessage';
 
 function buildSurfaces(messages: A2uiMessage[]) {

@@ -2,7 +2,7 @@
 
 import { createComponentImplementation } from '@a2ui/react';
 import { Bar, LabelList, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { BarChartApi } from './schemas';
+import { BarChartApi } from './BarChart.schema';
 import styles from './BarChart.module.css';
 
 const ROW_HEIGHT = 40;

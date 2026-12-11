@@ -1,4 +1,4 @@
-import { catalogForPrompt } from '@/a2ui/validate';
+import { catalogForPrompt } from '@ui/validate';
 
 const CHART_EXAMPLE = [
   { id: 'root', component: 'Card', child: 'box' },

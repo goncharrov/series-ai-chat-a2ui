@@ -1,4 +1,4 @@
-import type { ChatEvent, ChatTurn } from '@/shared/contract';
+import type { ChatEvent, ChatTurn } from '@shared/contract';
 
 export async function* streamChat(messages: ChatTurn[]): AsyncGenerator<ChatEvent> {
   const response = await fetch('/api/chat', {
@@ -16,7 +16,8 @@ export async function* streamChat(messages: ChatTurn[]): AsyncGenerator<ChatEven
 
   while (true) {
     const { done, value } = await reader.read();
-    if (done) return;
+    // Сервер всегда завершает ответ событием done. Без него соединение оборвалось.
+    if (done) throw new Error('Ответ сервера оборвался');
 
     // Событие может прийти по частям: последний кусок ждёт продолжения.
     buffer += value;
@@ -24,7 +25,9 @@ export async function* streamChat(messages: ChatTurn[]): AsyncGenerator<ChatEven
     buffer = blocks.pop() ?? '';
 
     for (const block of blocks) {
-      yield JSON.parse(block.slice('data: '.length)) as ChatEvent;
+      const event = JSON.parse(block.slice('data: '.length)) as ChatEvent;
+      yield event;
+      if (event.type === 'done') return;
     }
   }
 }

@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tool } from '@langchain/core/tools';
 import { z } from 'zod';
-import type { ShowData } from '@/a2ui/schemas';
-import type { UiData } from '@/a2ui/validate';
+import type { ShowData } from '@ui/components/ShowCard/ShowCard.schema';
+import type { UiData } from '@ui/validate';
 import { cleanSummary, tvmaze } from './tvmaze';
 
 // Жанры TVmaze и их названия для карточек.

@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartPointsSchema, LineChartApi, type ChartPoint } from './schemas';
+import { ChartPointsSchema, LineChartApi, type ChartPoint } from './LineChart.schema';
 import styles from './LineChart.module.css';
 
 // Цвета проверены на различимость, в том числе при дальтонизме.

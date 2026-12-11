@@ -1,7 +1,7 @@
 'use client';
 
 import { createComponentImplementation } from '@a2ui/react';
-import { StatCardApi } from './schemas';
+import { StatCardApi } from './StatCard.schema';
 import styles from './StatCard.module.css';
 
 export const StatCard = createComponentImplementation(StatCardApi, ({ props }) => (

@@ -2,8 +2,8 @@ import type { BaseMessage } from '@langchain/core/messages';
 import { ToolMessage } from '@langchain/core/messages';
 import { tool, type ToolRuntime } from '@langchain/core/tools';
 import { z } from 'zod';
-import { buildA2ui, type UiData } from '@/a2ui/validate';
-import { A2uiComponentSchema } from '@/shared/contract';
+import { buildA2ui, type UiData } from '@ui/validate';
+import { A2uiComponentSchema } from '@shared/contract';
 
 export const RENDER_UI = 'render_ui';
 const MAX_ATTEMPTS = 3; // первая попытка и два повтора

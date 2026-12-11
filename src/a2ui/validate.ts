@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { MessageProcessor, STRICT_VALIDATION, type ComponentApi } from '@a2ui/web_core';
 import { basicCatalog } from '@a2ui/web_core/catalogs/basic/v1';
-import { CATALOG_ID, type A2uiComponent, type A2uiMessage } from '@/shared/contract';
-import { BASIC_COMPONENTS, CUSTOM_APIS, DATA_SCHEMAS } from './schemas';
+import { CATALOG_ID, type A2uiComponent, type A2uiMessage } from '@shared/contract';
+import { BASIC_COMPONENTS, CUSTOM_APIS, DATA_SCHEMAS } from './registry';
 
 export type UiData = Record<string, unknown>;
 

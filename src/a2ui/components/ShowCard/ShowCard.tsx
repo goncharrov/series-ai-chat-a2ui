@@ -2,7 +2,7 @@
 
 import { createComponentImplementation } from '@a2ui/react';
 import Image from 'next/image';
-import { ShowCardApi, ShowSchema } from './schemas';
+import { ShowCardApi, ShowSchema } from './ShowCard.schema';
 import styles from './ShowCard.module.css';
 
 export const ShowCard = createComponentImplementation(ShowCardApi, ({ props }) => {

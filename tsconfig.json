@@ -19,7 +19,10 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@agent/*": ["./src/agent/*"],
+      "@chat/*": ["./src/chat/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@ui/*": ["./src/a2ui/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],
