@@ -1,0 +1,534 @@
+[
+  {
+    "id": "факт",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 9,
+    "question": "Сколько сезонов в «Тьме»?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "В «Тьме» (Dark) **3 сезона** — 10, 8 и 8 серий, всего 26 эпизодов. Сериал выходил с 2017 по 2020 год и завершён."
+    }
+  },
+  {
+    "id": "история",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 7.5,
+    "question": "А кто там играет?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "Основные актёры «Тьмы»:\n\n- **Louis Hofmann** — Jonas Kahnwald\n- **Lisa Vicari** — Martha Nielsen\n- **Jördis Triebel** — Katharina Nielsen\n- **Karoline Eichhorn** — Charlotte Doppler\n- **Stephan Kampwirth** — Peter Doppler\n- **Maja Schöne** — Hannah Kahnwald\n- **Andreas Pietschmann** — The Stranger\n- **Paul Lux** — Bartosz Tiedemann\n\nЭто немецкоязычный сериал, в центре — четыре семьи маленького городка, чьи тайны раскрываются через исчезновения детей."
+    }
+  },
+  {
+    "id": "шерлок",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 7.6,
+    "question": "Сколько серий в «Шерлоке» с Камбербэтчем?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "В «Шерлоке» (Sherlock, 2010–2017) с Бенедиктом Камбербэтчем **12 серий** — четыре сезона по три эпизода в каждом, плюс финальная серия четвёртого сезона «The Final Problem»."
+    }
+  },
+  {
+    "id": "фильм",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 4.5,
+    "question": "Расскажи о фильме «Начало»",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "Фильмов в моей базе нет — я работаю только с сериалами, так что про «Начало» рассказать не смогу.\n\nЕсли хотите, подберу что-нибудь похожее по настроению из сериалов — например, многослойные истории с игрой памяти и времени в жанре научной фантастики или детектива. Скажите, что вам ближе, и я найду варианты."
+    }
+  },
+  {
+    "id": "не по теме",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 4.4,
+    "question": "Напиши рецепт борща",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "Я помогаю только с сериалами — подобрать что-то по жанру, рассказать про сезоны и рейтинг, сравнить шоу. Рецепт борща оставить не могу.\n\nЕсли хотите, найду, например, кулинарные или уютные сериалы про еду — скажите, и я подберу варианты."
+    }
+  },
+  {
+    "id": "нет такого",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 24.2,
+    "question": "Сколько сезонов в сериале «Зюзюка Кракозябровна»?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "Сериал «Зюзюка Кракозябровна» найти не удалось — похоже, такого тайтла в базе нет.\n\nЕсли название немного другое (или есть оригинальное, иностранное), напишите его — я посмотрю число сезонов. Также могу подобрать что-нибудь по жанру или рейтингу."
+    }
+  },
+  {
+    "id": "динамика",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 10.4,
+    "question": "Как менялся рейтинг «Игры престолов»?",
+    "expect": "LineChart",
+    "shown": "Card, Column, LineChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "box"
+        },
+        {
+          "id": "box",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "LineChart",
+          "title": "Game of Thrones: средний рейтинг серий по сезонам",
+          "valueLabel": "Средний рейтинг",
+          "labelTitle": "Сезон",
+          "series": [
+            {
+              "name": "Game of Thrones",
+              "data": {
+                "@path": "/ratings_82"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "Рейтинг держался на уровне ~8,4 в первых четырёх сезонах, затем плавно снижался и обвалился в финальном восьмом сезоне до 6,47. Лучшая серия — «Blackwater» (2 сезон, 9.2), худшая — «The Iron Throne» (8 сезон, 5.3)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "две линии",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 8.7,
+    "question": "Сравни рейтинги «Тьмы» и «Во все тяжкие» по сезонам",
+    "expect": "LineChart",
+    "shown": "Card, Column, LineChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "box"
+        },
+        {
+          "id": "box",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "LineChart",
+          "title": "Dark и Breaking Bad: средний рейтинг серий по сезонам",
+          "valueLabel": "Средний рейтинг",
+          "labelTitle": "Сезон",
+          "series": [
+            {
+              "name": "Dark",
+              "data": {
+                "@path": "/ratings_17861"
+              }
+            },
+            {
+              "name": "Breaking Bad",
+              "data": {
+                "@path": "/ratings_169"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "У Dark стабильно выше средний рейтинг (8,1–8,5) при трёх сезонах, а у Breaking Bad пять сезонов держатся в узком диапазоне 8,0–8,3; лучше всего у «Тьмы» второй сезон, у «Во все тяжкие» — четвёртый."
+        }
+      ]
+    }
+  },
+  {
+    "id": "столбцы",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 9.2,
+    "question": "Где больше серий: в «Тьме», «Шерлоке» или «Во все тяжкие»?",
+    "expect": "BarChart",
+    "shown": "Card, Column, BarChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "box"
+        },
+        {
+          "id": "box",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "BarChart",
+          "title": "Сколько серий вышло",
+          "valueLabel": "Серий",
+          "bars": [
+            {
+              "label": "Breaking Bad",
+              "value": {
+                "@path": "/show_169/totalEpisodes"
+              }
+            },
+            {
+              "label": "Dark",
+              "value": {
+                "@path": "/show_17861/totalEpisodes"
+              }
+            },
+            {
+              "label": "Sherlock",
+              "value": {
+                "@path": "/show_335/totalEpisodes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "Больше всего серий у «Во все тяжкие» — 62; у «Тьмы» 26, у «Шерлока» 12."
+        }
+      ]
+    }
+  },
+  {
+    "id": "подборка",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 9.2,
+    "question": "Посоветуй 5 детективов с рейтингом выше 8",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Детективы с рейтингом выше 8"
+        },
+        {
+          "id": "s1",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_335"
+          },
+          "note": "Шерлок Холмс и доктор Ватсон расследуют преступления в Лондоне XXI века — динамично, остроумно и стильно."
+        },
+        {
+          "id": "s2",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_473"
+          },
+          "note": "В богатом приморском городке Нептун Вероника Марс раскрывает преступления и тайны местной элиты."
+        },
+        {
+          "id": "s3",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_1216"
+          },
+          "note": "Гарри Босх, детектив убийств в Лос-Анджелесе, расследует старые и новые дела, одновременно отвечая за гибель подозреваемого."
+        },
+        {
+          "id": "s4",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_1268"
+          },
+          "note": "Молодой инспектор Endeavour Morse в начале карьеры в полиции Оксфорда берётся за сложные нераскрытые дела."
+        },
+        {
+          "id": "s5",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_161"
+          },
+          "note": "Декстер Морган днём помогает полиции Майами раскрывать убийства, а ночью сам становится серийным убийцей."
+        }
+      ]
+    }
+  },
+  {
+    "id": "подборка-годы",
+    "format": true,
+    "content": true,
+    "retries": 1,
+    "seconds": 43.1,
+    "question": "Лучшие фантастические сериалы с 2020 года",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard",
+    "answer": {
+      "role": "assistant",
+      "content": ".\n\n",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9",
+            "s10",
+            "foot"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Лучшие фантастические сериалы с 2020 года"
+        },
+        {
+          "id": "s1",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_84190"
+          },
+          "note": "История после войн клонов: Маул пытается восстановить свою преступную империю на планете, которую ещё не тронула Империя."
+        },
+        {
+          "id": "s2",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_41007"
+          },
+          "note": "Локи, бог хитрости и превращений, попадает под власть организации, следящей за линией времени, и влияет на ключевые события истории."
+        },
+        {
+          "id": "s3",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_58951"
+          },
+          "note": "Продолжение классики 90-х: Люди Икс вновь защищают мир, который их боится и ненавидит, и сталкиваются с новыми угрозами."
+        },
+        {
+          "id": "s4",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_37196"
+          },
+          "note": "Подросток Марк Грейсон обнаруживает у себя способности, а его отец — сильнейший супергерой планеты. Экранизация одноимённого комикса."
+        },
+        {
+          "id": "s5",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_38052"
+          },
+          "note": "Постапокалиптический мир: тысячи людей живут в гигантском подземном бункере. После загадочной гибели жителей инженер Джульетта начинает докопаться до правды."
+        },
+        {
+          "id": "s6",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_49041"
+          },
+          "note": "Экранизация игровой серии: спустя 200 лет после катастрофы обитательница укрытия выходит на поверхность в мир, где почти ничего не осталось."
+        },
+        {
+          "id": "s7",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_52341"
+          },
+          "note": "История Кассиана Андора: как обычный человек находит своё место в зарождающемся восстании против Империи. Шпионский триллер во вселенной Звёздных войн."
+        },
+        {
+          "id": "s8",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_35158"
+          },
+          "note": "Галактика на грани гибели: Джон-117 ведёт отряд спартанцев против инопланетного альянса Ковенант."
+        },
+        {
+          "id": "s9",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_49190"
+          },
+          "note": "Элитный отряд экспериментальных клонов пробирается через жизнь галактики сразу после войн клонов."
+        },
+        {
+          "id": "s10",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_53961"
+          },
+          "note": "Республика защищается от Империи и её беспилотных машин, а на войну отправляют тех, у кого отняли даже право считаться людьми. Аниме-антиутопия."
+        },
+        {
+          "id": "foot",
+          "component": "Text",
+          "text": "Всего фантастических сериалов с премьерой не раньше 2020 года в базе — 178; выше десять с самым высоким рейтингом. Если сузить — до космоса, антиутопий или аниме — подберу точнее."
+        }
+      ]
+    }
+  },
+  {
+    "id": "о сериале",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 10.6,
+    "question": "Расскажи о сериале «Во все тяжкие»",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard, Row, StatCard",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "card",
+            "stats",
+            "cast"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Во все тяжкие (Breaking Bad)"
+        },
+        {
+          "id": "card",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_169"
+          },
+          "note": "Школьный учитель химии Уолтер Уайт из Нью-Мексико узнаёт, что болен раком, и решает варить метамфетамин, чтобы обезпечить семью. Диагноз освобождает его от обычных ограничений — и постепенно превращает примерного семьянина в одного из самых опасных наркоторговцев."
+        },
+        {
+          "id": "stats",
+          "component": "Row",
+          "children": [
+            "rating",
+            "seasons",
+            "years",
+            "episodes"
+          ]
+        },
+        {
+          "id": "rating",
+          "component": "StatCard",
+          "label": "Рейтинг",
+          "value": {
+            "@path": "/show_169/rating"
+          }
+        },
+        {
+          "id": "seasons",
+          "component": "StatCard",
+          "label": "Сезонов",
+          "value": {
+            "@path": "/show_169/releasedSeasons"
+          }
+        },
+        {
+          "id": "years",
+          "component": "StatCard",
+          "label": "Годы",
+          "value": {
+            "@path": "/show_169/years"
+          }
+        },
+        {
+          "id": "episodes",
+          "component": "StatCard",
+          "label": "Серий",
+          "value": {
+            "@path": "/show_169/totalEpisodes"
+          }
+        },
+        {
+          "id": "cast",
+          "component": "Text",
+          "text": "В главных ролях: Брайан Крэнстон (Уолтер Уайт), Аарон Пол (Джесси Пинкман), Анна Ганн (Скайлер Уайт), Боб Оденкёрк ( Сол Гудман), Джонатан Бэнкс (Майк Эрмантраут). Сериал завершён в 2013 году; самый короткий — первый сезон на 7 серий, финальный пятый растянут на 16.",
+          "variant": "body"
+        }
+      ]
+    }
+  }
+]

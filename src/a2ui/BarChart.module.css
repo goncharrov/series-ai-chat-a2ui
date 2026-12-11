@@ -1,0 +1,14 @@
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: #191919;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #666;
+}

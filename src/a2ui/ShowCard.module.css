@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.poster {
+  flex-shrink: 0;
+  width: 84px;
+  height: 118px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title,
+.meta,
+.note {
+  margin: 0;
+}
+
+.title {
+  font-size: 1.0625rem;
+}
+
+.title a {
+  color: #191919;
+}
+
+.year {
+  font-weight: 400;
+  color: #666;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.genre {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.note {
+  color: #374151;
+}

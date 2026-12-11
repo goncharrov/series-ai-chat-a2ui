@@ -1,0 +1,56 @@
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: #191919;
+}
+
+.subtitle,
+.empty,
+.details {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.empty {
+  margin: 0;
+}
+
+.details summary {
+  cursor: pointer;
+}
+
+.legend {
+  font-size: 0.875rem;
+  color: #191919;
+}
+
+.details table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.details th,
+.details td {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  text-align: left;
+}
+
+.details thead {
+  background: #f3f4f6;
+}
+
+.details th {
+  font-weight: 600;
+  color: #191919;
+}
+
+.details td {
+  color: #191919;
+  font-variant-numeric: tabular-nums;
+}

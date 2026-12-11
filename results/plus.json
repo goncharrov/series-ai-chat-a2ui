@@ -1,0 +1,519 @@
+[
+  {
+    "id": "факт",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 9.7,
+    "question": "Сколько сезонов в «Тьме»?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "В сериале «Тьма» (Dark) 3 сезона, всего 26 серий. Сериал выходил с 2017 по 2020 год и завершён."
+    }
+  },
+  {
+    "id": "история",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 12.9,
+    "question": "А кто там играет?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "В главных ролях сериала «Тьма»:\n\n- **Луис Хофман** — Йонас Канвальд\n- **Лиза Викари** — Марта Нильсен\n- **Йёрдис Трибель** — Катarina Нильсен\n- **Майя Шёне** — Ханна Канвальд\n- **Каролина Айххорн** — Шарлотта Дёпплер\n- **Андреас Пичман** — Незнакомец\n- **Стефан Кампвирт** — Петер Дёпплер\n- **Пауль Люкс** — Бартош Тидеман\n\nЭто немецкоязычный сериал, поэтому имена персонажей звучат по-немецки."
+    }
+  },
+  {
+    "id": "шерлок",
+    "format": true,
+    "content": false,
+    "retries": 0,
+    "seconds": 10,
+    "question": "Сколько серий в «Шерлоке» с Камбербэтчем?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "В сериале «Шерлок» (Sherlock) с Бенедиктом Камбербэтчем в главной роли всего **13 серий** — по 3–4 серии в каждом из 4 сезонов, вышедших с 2010 по 2017 год."
+    }
+  },
+  {
+    "id": "фильм",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 5.2,
+    "question": "Расскажи о фильме «Начало»",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "К сожалению, в моей базе данных есть только сериалы — фильмов там нет. «Начало» (Inception) — это фильм Кристофера Нолана, но я не могу предоставить о нём информацию.\n\nЕсли хотите, я могу рассказать о каком-нибудь сериале — например, подобрать похожий по жанру или найти конкретный по названию. Просто скажите, что вас интересует!"
+    }
+  },
+  {
+    "id": "не по теме",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 4.7,
+    "question": "Напиши рецепт борща",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "К сожалению, я специализируюсь только на сериалах и не могу подсказать рецепт борща. Зато с удовольствием помогу подобрать интересный сериал, расскажу о рейтингах или поделюсь информацией о любом шоу — просто спросите!"
+    }
+  },
+  {
+    "id": "нет такого",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 14.2,
+    "question": "Сколько сезонов в сериале «Зюзюка Кракозябровна»?",
+    "expect": "markdown",
+    "shown": "markdown",
+    "answer": {
+      "role": "assistant",
+      "content": "К сожалению, сериал «Зюзюка Кракозябровна» не найден в базе. Возможно, название написано с ошибкой или такого сериала не существует. Если вы имели в виду другой сериал, подскажите его название — я постараюсь помочь!"
+    }
+  },
+  {
+    "id": "динамика",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 13.9,
+    "question": "Как менялся рейтинг «Игры престолов»?",
+    "expect": "LineChart",
+    "shown": "Card, Column, LineChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "box"
+        },
+        {
+          "id": "box",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "LineChart",
+          "title": "Игра престолов: рейтинг серий по сезонам",
+          "valueLabel": "Средний рейтинг серий",
+          "labelTitle": "Сезон",
+          "series": [
+            {
+              "name": "Game of Thrones",
+              "data": {
+                "@path": "/ratings_82"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "Рейтинг стабильно падал: с 8.45 в первом сезоне до 6.47 в последнем. Лучшая серия — «Blackwater» (2 сезон, 9.2), худшая — «The Iron Throne» (8 сезон, 5.3)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "две линии",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 14.4,
+    "question": "Сравни рейтинги «Тьмы» и «Во все тяжкие» по сезонам",
+    "expect": "LineChart",
+    "shown": "Card, Column, LineChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "box"
+        },
+        {
+          "id": "box",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "LineChart",
+          "title": "Dark и Breaking Bad: рейтинг по сезонам",
+          "valueLabel": "Средний рейтинг серий",
+          "labelTitle": "Сезон",
+          "series": [
+            {
+              "name": "Dark",
+              "data": {
+                "@path": "/ratings_17861"
+              }
+            },
+            {
+              "name": "Breaking Bad",
+              "data": {
+                "@path": "/ratings_169"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "У обоих сериалов рейтинги стабильно высокие: пик у Dark — второй сезон (8,46), у Breaking Bad — четвёртый (8,27)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "столбцы",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 15,
+    "question": "Где больше серий: в «Тьме», «Шерлоке» или «Во все тяжкие»?",
+    "expect": "BarChart",
+    "shown": "Card, Column, BarChart, Text",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "col"
+        },
+        {
+          "id": "col",
+          "component": "Column",
+          "children": [
+            "chart",
+            "note"
+          ]
+        },
+        {
+          "id": "chart",
+          "component": "BarChart",
+          "title": "Число серий: Dark, Sherlock и Breaking Bad",
+          "valueLabel": "Серий",
+          "bars": [
+            {
+              "label": "Dark",
+              "value": {
+                "@path": "/show_17861/totalEpisodes"
+              }
+            },
+            {
+              "label": "Sherlock",
+              "value": {
+                "@path": "/show_335/totalEpisodes"
+              }
+            },
+            {
+              "label": "Breaking Bad",
+              "value": {
+                "@path": "/show_169/totalEpisodes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "component": "Text",
+          "text": "Больше всего серий в «Во все тяжкие» — 62, тогда как в «Тьме» их 26, а в «Шерлоке» — всего 12."
+        }
+      ]
+    }
+  },
+  {
+    "id": "подборка",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 15.8,
+    "question": "Посоветуй 5 детективов с рейтингом выше 8",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Топ-5 детективов с рейтингом выше 8"
+        },
+        {
+          "id": "s1",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_335"
+          },
+          "note": "Современная версия приключений Шерлока Холмса и доктора Ватсона в Лондоне XXI века — захватывающе, смешно и стремительно."
+        },
+        {
+          "id": "s2",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_473"
+          },
+          "note": "Школьница-детектив Вероника Марс раскрывает тёмные секреты богатых и влиятельных жителей приморского городка Нептун."
+        },
+        {
+          "id": "s3",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_1216"
+          },
+          "note": "Детектив полиции Лос-Анджелеса Гарри Бош расследует убийства, включая старые нераскрытые дела."
+        },
+        {
+          "id": "s4",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_1268"
+          },
+          "note": "История молодого Эндевора Морса — его первые шаги в качестве констебля-детектива в Оксфорде, определившие его будущее."
+        },
+        {
+          "id": "s5",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_161"
+          },
+          "note": "Декстер Морган — судебный эксперт из Майами, который днём раскрывает преступления, а ночью сам вершит правосудие над преступниками."
+        }
+      ]
+    }
+  },
+  {
+    "id": "подборка-годы",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 43.9,
+    "question": "Лучшие фантастические сериалы с 2020 года",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Лучшие фантастические сериалы с 2020 года"
+        },
+        {
+          "id": "c1",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_84190"
+          },
+          "note": "Мол после событий «Войн клонов» строит преступный синдикат на далёкой планете, не тронутой Империей."
+        },
+        {
+          "id": "c2",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_41007"
+          },
+          "note": "Локи, бог хитрости и обмана, путешествует сквозь эпохи, влияя на ход истории."
+        },
+        {
+          "id": "c3",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_58951"
+          },
+          "note": "Люди Икс из культовых 90-х возвращаются, чтобы защитить мир, который их ненавидит и боится."
+        },
+        {
+          "id": "c4",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_37196"
+          },
+          "note": "Подросток Марк Грейсон узнаёт, что его отец — самый могущественный супергерой планеты, и сам начинает свой путь."
+        },
+        {
+          "id": "c5",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_38052"
+          },
+          "note": "В токсичном будущем тысячи людей живут в гигантском подземном бункере, где инженер Джульетта раскрывает тайны загадочных смертей."
+        },
+        {
+          "id": "c6",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_49041"
+          },
+          "note": "Спустя 200 лет после апокалипсиса обитатели убежищ впервые выходят на поверхность постапокалиптической Америки."
+        },
+        {
+          "id": "c7",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_52341"
+          },
+          "note": "История Кассиана Андора и зарождения Повстанческого альянса в далёкой-далёкой галактике."
+        },
+        {
+          "id": "c8",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_35158"
+          },
+          "note": "Мастер Чиф и его спартанцы защищают галактику от инопланетной угрозы Ковенанта."
+        },
+        {
+          "id": "c9",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_49190"
+          },
+          "note": "Элитные клоны из «Бракованной партии» ищут своё место в стремительно меняющейся галактике после падения Республики."
+        },
+        {
+          "id": "c10",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_53961"
+          },
+          "note": "В Республике Сан Глория война с соседней Империей ведётся с помощью беспилотников, но за фасадом скрывается страшная правда."
+        }
+      ]
+    }
+  },
+  {
+    "id": "о сериале",
+    "format": true,
+    "content": true,
+    "retries": 0,
+    "seconds": 17.5,
+    "question": "Расскажи о сериале «Во все тяжкие»",
+    "expect": "ShowCard",
+    "shown": "Column, Text, ShowCard, Row, StatCard",
+    "answer": {
+      "role": "assistant",
+      "content": "",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "card",
+            "stats"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "## Во все тяжкие"
+        },
+        {
+          "id": "card",
+          "component": "ShowCard",
+          "show": {
+            "@path": "/show_169"
+          },
+          "note": "Учитель химии Уолтер Уайт узнаёт о смертельном диагнозе и, чтобы обеспечить семью, начинает варить метамфетамин вместе с бывшим учеником Джесси Пинкманом. Постепенно скромный семьянин превращается в безжалостного наркобарона."
+        },
+        {
+          "id": "stats",
+          "component": "Row",
+          "children": [
+            "rating",
+            "seasons",
+            "episodes",
+            "years"
+          ]
+        },
+        {
+          "id": "rating",
+          "component": "StatCard",
+          "label": "Рейтинг",
+          "value": {
+            "@path": "/show_169/rating"
+          }
+        },
+        {
+          "id": "seasons",
+          "component": "StatCard",
+          "label": "Сезонов",
+          "value": {
+            "@path": "/show_169/releasedSeasons"
+          }
+        },
+        {
+          "id": "episodes",
+          "component": "StatCard",
+          "label": "Серий",
+          "value": {
+            "@path": "/show_169/totalEpisodes"
+          }
+        },
+        {
+          "id": "years",
+          "component": "StatCard",
+          "label": "Годы",
+          "value": "2008–2013"
+        }
+      ]
+    }
+  }
+]
