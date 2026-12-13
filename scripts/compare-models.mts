@@ -1,5 +1,6 @@
 // Задаёт одинаковые вопросы запущенному приложению и сохраняет ответы.
-// Запуск: ACCESS_CODE=<личный код> npm run compare -- <имя-прогона> [модель]
+// Только для development (APP_ENV не production): вход по коду не нужен.
+// Запуск: npm run compare -- <имя-прогона> [модель]
 import { mkdir, writeFile } from 'node:fs/promises';
 import { isModelId, MODELS } from '../src/shared/models.ts';
 
@@ -15,16 +16,6 @@ if (!isModelId(model)) {
   console.error(`Модели «${model}» нет в src/shared/models.ts. Доступны: ${MODELS.map(({ id }) => id).join(', ')}`);
   process.exit(1);
 }
-
-const login = await fetch(new globalThis.URL('/api/login', URL), {
-  method: 'POST',
-  body: JSON.stringify({ code: process.env.ACCESS_CODE ?? '' }),
-});
-if (!login.ok) {
-  console.error('Не удалось войти. Укажите личный код в переменной ACCESS_CODE.');
-  process.exit(1);
-}
-const cookie = login.headers.getSetCookie()[0].split(';')[0];
 
 type Case = {
   id: string;
@@ -73,7 +64,8 @@ type Turn = { role: 'user' | 'assistant'; content: string; components?: Componen
 
 async function ask(messages: Turn[]) {
   const started = Date.now();
-  const response = await fetch(URL, { method: 'POST', headers: { cookie }, body: JSON.stringify({ messages, model }) });
+  const response = await fetch(URL, { method: 'POST', body: JSON.stringify({ messages, model }) });
+  if (response.status === 401) throw new Error('Сервер требует код: запустите его с APP_ENV=development');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const answer: Turn = { role: 'assistant', content: '' };

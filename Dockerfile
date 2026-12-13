@@ -19,7 +19,7 @@ FROM node:24-alpine AS production
 
 WORKDIR /app
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production APP_ENV=production
 
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
